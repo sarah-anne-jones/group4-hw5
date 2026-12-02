@@ -157,37 +157,37 @@ void test_at_least_two_alive()
 {
     cout << "\nUnit Testing 1: Function - at_least_two_alive()\n";
 
-    cout << "\tCase 1: Aaron alive, Bob alive, Charlie alive\n";
+    cout << "Case 1: Aaron alive, Bob alive, Charlie alive\n";
     assert(at_least_two_alive(true, true, true));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 2: Aaron dead, Bob alive, Charlie alive\n";
+    cout << "Case 2: Aaron dead, Bob alive, Charlie alive\n";
     assert(at_least_two_alive(false, true, true));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 3: Aaron alive, Bob dead, Charlie alive\n";
+    cout << "Case 3: Aaron alive, Bob dead, Charlie alive\n";
     assert(at_least_two_alive(true, false, true));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 4: Aaron alive, Bob alive, Charlie dead\n";
+    cout << "Case 4: Aaron alive, Bob alive, Charlie dead\n";
     assert(at_least_two_alive(true, true, false));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 5: Aaron dead, Bob dead, Charlie alive\n";
+    cout << "Case 5: Aaron dead, Bob dead, Charlie alive\n";
     assert(!at_least_two_alive(false, false, true));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 6: Aaron dead, Bob alive, Charlie dead\n";
+    cout << "Case 6: Aaron dead, Bob alive, Charlie dead\n";
     assert(!at_least_two_alive(false, true, false));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 7: Aaron alive, Bob dead, Charlie dead\n";
+    cout << "Case 7: Aaron alive, Bob dead, Charlie dead\n";
     assert(!at_least_two_alive(true, false, false));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 8: Aaron dead, Bob dead, Charlie dead\n";
+    cout << "Case 8: Aaron dead, Bob dead, Charlie dead\n";
     assert(!at_least_two_alive(false, false, false));
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 }
 
 // Unit Testing 2
@@ -197,26 +197,26 @@ void test_Aaron_shoots1()
 
     bool B, C;
 
-    cout << "\tCase 1: Bob alive, Charlie alive\n";
+    cout << "Case 1: Bob alive, Charlie alive\n";
     B = true;
     C = true;
     Aaron_shoots1(B, C);
     assert(B == true);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 2: Bob dead, Charlie alive\n";
+    cout << "Case 2: Bob dead, Charlie alive\n";
     B = false;
     C = true;
     Aaron_shoots1(B, C);
     assert(B == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 3: Bob alive, Charlie dead\n";
+    cout << "Case 3: Bob alive, Charlie dead\n";
     B = true;
     C = false;
     Aaron_shoots1(B, C);
     assert(C == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 }
 
 // Unit Testing 3
@@ -226,26 +226,26 @@ void test_Bob_shoots()
 
     bool A, C;
 
-    cout << "\tCase 1: Aaron alive, Charlie alive\n";
+    cout << "Case 1: Aaron alive, Charlie alive\n";
     A = true;
     C = true;
     Bob_shoots(A, C);
     assert(A == true);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 2: Aaron dead, Charlie alive\n";
+    cout << "Case 2: Aaron dead, Charlie alive\n";
     A = false;
     C = true;
     Bob_shoots(A, C);
     assert(A == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 3: Aaron alive, Charlie dead\n";
+    cout << "Case 3: Aaron alive, Charlie dead\n";
     A = true;
     C = false;
     Bob_shoots(A, C);
     assert(C == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 }
 
 // Unit Testing 4
@@ -255,26 +255,26 @@ void test_Charlie_shoots()
 
     bool A, B;
 
-    cout << "\tCase 1: Aaron alive, Bob alive\n";
+    cout << "Case 1: Aaron alive, Bob alive\n";
     A = true;
     B = true;
     Charlie_shoots(A, B);
     assert(B == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 2: Aaron dead, Bob alive\n";
+    cout << "Case 2: Aaron dead, Bob alive\n";
     A = false;
     B = true;
     Charlie_shoots(A, B);
     assert(B == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 3: Aaron alive, Bob dead\n";
+    cout << "Case 3: Aaron alive, Bob dead\n";
     A = true;
     B = false;
     Charlie_shoots(A, B);
     assert(A == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 }
 
 // Unit Testing 5
@@ -284,26 +284,26 @@ void test_Aaron_shoots2()
 
     bool B, C;
 
-    cout << "\tCase 1: Bob alive, Charlie alive\n";
+    cout << "Case 1: Bob alive, Charlie alive\n";
     B = true;
     C = true;
     Aaron_shoots2(B, C);
     assert(B == true && C == true);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 2: Bob dead, Charlie alive\n";
+    cout << "Case 2: Bob dead, Charlie alive\n";
     B = false;
     C = true;
     Aaron_shoots2(B, C);
     assert(B == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 
-    cout << "\tCase 3: Bob alive, Charlie dead\n";
+    cout << "Case 3: Bob alive, Charlie dead\n";
     B = true;
     C = false;
     Aaron_shoots2(B, C);
     assert(C == false);
-    cout << "\t\tCase passed ...\n";
+    cout << "Case passed ...\n";
 }
 
 // Simulate Strategy 1
