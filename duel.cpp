@@ -6,11 +6,11 @@
 
 using namespace std;
 
-// Constants
+// Four required constants
 const int NUM_DUELS = 10000;
 const int AARON_HIT_ODDS = 3;
 const int BOB_HIT_ODDS = 2;
-const int PERCENT = 100;
+const double PERCENT = 100.0;
 
 bool verbose = true;
 
@@ -22,7 +22,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive);
 void Charlie_shoots(bool& A_alive, bool& B_alive);
 void Aaron_shoots2(bool& B_alive, bool& C_alive);
 
-// Test driver prototypes
+// Unit test prototypes
 void test_at_least_two_alive();
 void test_Aaron_shoots1();
 void test_Bob_shoots();
@@ -34,13 +34,13 @@ int simulate_strategy1();
 int simulate_strategy2();
 int run_simulation(int strategy);
 
-// Function 1
+// Function 1: Check if at least two contestants are alive
 bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive)
 {
     return (A_alive + B_alive + C_alive) >= 2;
 }
 
-// Function 2: Aaron Strategy 1
+// Function 2: Aaron follows Strategy 1
 void Aaron_shoots1(bool& B_alive, bool& C_alive)
 {
     if (C_alive)
@@ -51,6 +51,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
         if (rand() % AARON_HIT_ODDS == 0)
         {
             C_alive = false;
+
             if (verbose)
                 cout << "Charlie is dead.\n";
         }
@@ -65,6 +66,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
         if (rand() % AARON_HIT_ODDS == 0)
         {
             B_alive = false;
+
             if (verbose)
                 cout << "Bob is dead.\n";
         }
@@ -73,7 +75,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
     }
 }
 
-// Function 3: Bob shoots
+// Function 3: Bob shoots the most accurate opponent alive
 void Bob_shoots(bool& A_alive, bool& C_alive)
 {
     if (C_alive)
@@ -84,6 +86,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
         if (rand() % BOB_HIT_ODDS == 0)
         {
             C_alive = false;
+
             if (verbose)
                 cout << "Charlie is dead.\n";
         }
@@ -98,6 +101,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
         if (rand() % BOB_HIT_ODDS == 0)
         {
             A_alive = false;
+
             if (verbose)
                 cout << "Aaron is dead.\n";
         }
@@ -106,7 +110,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
     }
 }
 
-// Function 4: Charlie always hits
+// Function 4: Charlie always hits his target
 void Charlie_shoots(bool& A_alive, bool& B_alive)
 {
     if (B_alive)
@@ -131,7 +135,7 @@ void Charlie_shoots(bool& A_alive, bool& B_alive)
     }
 }
 
-// Function 5: Aaron Strategy 2
+// Function 5: Aaron follows Strategy 2
 void Aaron_shoots2(bool& B_alive, bool& C_alive)
 {
     if (B_alive && C_alive)
@@ -148,7 +152,7 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive)
     }
 }
 
-// Test Driver 1
+// Unit Testing 1
 void test_at_least_two_alive()
 {
     cout << "\nUnit Testing 1: Function - at_least_two_alive()\n";
@@ -186,7 +190,7 @@ void test_at_least_two_alive()
     cout << "Case passed ...\n";
 }
 
-// Test Driver 2
+// Unit Testing 2
 void test_Aaron_shoots1()
 {
     cout << "\nUnit Testing 2: Function Aaron_shoots1()\n";
@@ -215,7 +219,7 @@ void test_Aaron_shoots1()
     cout << "Case passed ...\n";
 }
 
-// Test Driver 3
+// Unit Testing 3
 void test_Bob_shoots()
 {
     cout << "\nUnit Testing 3: Function Bob_shoots()\n";
@@ -244,7 +248,7 @@ void test_Bob_shoots()
     cout << "Case passed ...\n";
 }
 
-// Test Driver 4
+// Unit Testing 4
 void test_Charlie_shoots()
 {
     cout << "\nUnit Testing 4: Function Charlie_shoots()\n";
@@ -273,7 +277,7 @@ void test_Charlie_shoots()
     cout << "Case passed ...\n";
 }
 
-// Test Driver 5
+// Unit Testing 5
 void test_Aaron_shoots2()
 {
     cout << "\nUnit Testing 5: Function Aaron_shoots2()\n";
@@ -302,10 +306,12 @@ void test_Aaron_shoots2()
     cout << "Case passed ...\n";
 }
 
-// Strategy 1 simulation
+// Simulate Strategy 1
 int simulate_strategy1()
 {
-    bool A = true, B = true, C = true;
+    bool A = true;
+    bool B = true;
+    bool C = true;
 
     while (at_least_two_alive(A, B, C))
     {
@@ -324,10 +330,12 @@ int simulate_strategy1()
     return 3;
 }
 
-// Strategy 2 simulation
+// Simulate Strategy 2
 int simulate_strategy2()
 {
-    bool A = true, B = true, C = true;
+    bool A = true;
+    bool B = true;
+    bool C = true;
     bool first_shot = true;
 
     while (at_least_two_alive(A, B, C))
@@ -357,7 +365,7 @@ int simulate_strategy2()
     return 3;
 }
 
-// Run simulations
+// Run simulations and display results
 int run_simulation(int strategy)
 {
     int Aaron_wins = 0;
@@ -387,15 +395,15 @@ int run_simulation(int strategy)
 
     cout << "\nAaron won " << Aaron_wins << "/" << NUM_DUELS
          << " duels or "
-         << (100.0 * Aaron_wins / NUM_DUELS) << "%\n";
+         << (PERCENT * Aaron_wins / NUM_DUELS) << "%\n";
 
     cout << "Bob won " << Bob_wins << "/" << NUM_DUELS
          << " duels or "
-         << (100.0 * Bob_wins / NUM_DUELS) << "%\n";
+         << (PERCENT * Bob_wins / NUM_DUELS) << "%\n";
 
     cout << "Charlie won " << Charlie_wins << "/" << NUM_DUELS
          << " duels or "
-         << (100.0 * Charlie_wins / NUM_DUELS) << "%\n";
+         << (PERCENT * Charlie_wins / NUM_DUELS) << "%\n";
 
     verbose = true;
 
